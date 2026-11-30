@@ -91,7 +91,7 @@ graph TD
 
 13. Export the final confusion matrix (confusion_matrix.csv, confusion_matrix.png), Grad-CAM heatmaps (gradcam.png), evaluation metrics (test_metrics.json, classification_report.txt, test_predictions.csv), and model weights (convnext_art_movement.pt) to OUTPUT folder.
 
-14. Reproduction is successful if weighted model accuracy is around 0.654, weighted recall is around 0.641 and the weighted F1 score is around 0.640. Initial case study indicate that "Modernism" and "South Asian Art" have the highest individual categorical accuracy, Chinese art had the highest recall and South Asian Art produced the highest F1 score. This investigation did not achieve the targeted 85% accuracy benchmark outlined in its goal for this data set, however, it did achieve that for certain individual genres.
+14. Reproduction is successful if weighted model accuracy is around 0.654, weighted recall is around 0.641 and the weighted F1 score is around 0.640. Initial case study indicate that "Modernism" and "South Asian Art" have the highest individual categorical accuracy, Chinese art had the highest recall and South Asian Art produced the highest F1 score. This investigation did not achieve the targeted 85% accuracy benchmark outlined in its goal for this data set, however, it did achieve that for certain individual styles.
 
 ## References
 [1] Smarthistory, “Understanding art, an introduction.” [Online]. Available: https://smarthistory.org/introduction-to-art-historical-analysis/  
