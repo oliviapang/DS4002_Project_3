@@ -71,7 +71,7 @@ graph TD
    
 3. Clean the dataset by dropping rows missing artwork_id or title, and split semicolon separated all-styles column.
 
-4. Create bar chart and heatmap to determine which genres heavily co-occur and require remapping. Remap and consolidate the styles into 17 standardized movement/century target categories: '14th Century (Unspecified Style)', '15th Century (Unspecified Style)', '16th Century (Unspecified Style)', '17th Century (Unspecified Style)', '18th Century (Unspecified Style)', '19th Century (Unspecified Style)', 'Baroque', 'Chinese Art', 'Folk Art', 'Impressionism', 'Japanese Art', 'Modernism', 'Neoclassicism', 'Post-Impressionism', 'Realism', 'Renaissance', 'South Asian Art'.
+4. Create bar chart and heatmap to determine which genres heavily co-occur and require remapping. Remap and consolidate the styles by filtering by at least 15 to create standardized movement/century target categories: '14th Century (Unspecified Style)', '15th Century (Unspecified Style)', '16th Century (Unspecified Style)', '17th Century (Unspecified Style)', '18th Century (Unspecified Style)', '19th Century (Unspecified Style)', 'Baroque', 'Chinese Art', 'Folk Art', 'Impressionism', 'Japanese Art', 'Modernism', 'Neoclassicism', 'Post-Impressionism', 'Realism', 'Renaissance', 'South Asian Art'.
 
 5. Finish EDA with cleaned data set: "cleaned_aic_paintings_colab.csv." Create new bar chart and heatmap of movement frequency and co-occurance and download cleaned csv.
 
@@ -81,7 +81,7 @@ graph TD
 
 8. Split the verified dataset into stratified training (80%, 1,246 paintings) and held-out testing (20%, 312 paintings) sets without leakage, and export train_split.csv and test_split.csv to OUTPUT.
 
-9. Build ConvNeXt model. Customize the model with 14-class linear classification head and inverse-frequency class-weighted cross-entropy loss and report metrics.
+9. Build ConvNeXt model. Customize the model with class-based linear classification head and inverse-frequency class-weighted cross-entropy loss and report metrics.
 
 10. Perform 5-fold stratified cross-validation on the training set and export cv_fold1_history.csv through cv_fold5_history.csv and cv_results.csv to OUTPUT.
 
@@ -90,6 +90,8 @@ graph TD
 12. Evaluate using the produced metrics and the Top-1 accuracy, Top-3 accuracy, balanced accuracy, Macro F1, and per-class precision against the 85% Top-1 finish-line target, evaluating the accuracy of the model and if project goal was achieved.
 
 13. Export the final confusion matrix (confusion_matrix.csv, confusion_matrix.png), Grad-CAM heatmaps (gradcam.png), evaluation metrics (test_metrics.json, classification_report.txt, test_predictions.csv), and model weights (convnext_art_movement.pt) to OUTPUT folder.
+
+14. Reproduction is successful if weighted model accuracy is around 0.654, weighted recall is around 0.641 and the weighted F1 score is around 0.640. Initial case study indicate that "Modernism" and "South Asian Art" have the highest individual categorical accuracy, Chinese art had the highest recall and South Asian Art produced the highest F1 score. This investigation did not achieve the targeted 85% accuracy benchmark outlined in its goal for this data set, however, it did achieve that for certain individual genres.
 
 ## References
 [1] Smarthistory, “Understanding art, an introduction.” [Online]. Available: https://smarthistory.org/introduction-to-art-historical-analysis/  
